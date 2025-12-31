@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="NavigationApp.NavigationModePage"
+             Title="Navigate"
+             Shell.NavBarIsVisible="True"
+             BackgroundColor="#121212">
+
+    <Grid>
+        <!-- Background -->
+        <Image
+            Source="topo_background.png"
+            Aspect="AspectFill"
+            Opacity="0.08"
+            InputTransparent="True" />
+
+        <VerticalStackLayout
+            Padding="20"
+            Spacing="20"
+            VerticalOptions="Center">
+
+            <!-- Destination Info -->
+            <Border
+                Background="#1E1E1E"
+                Padding="20"
+                Stroke="#333333"
+                HorizontalOptions="Center">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="12" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                    <Label
+                        Text="NAVIGATING TO"
+                        FontSize="10"
+                        TextColor="#757575"
+                        FontAttributes="Bold"
+                        CharacterSpacing="1"
+                        HorizontalOptions="Center" />
+                    <Label
+                        x:Name="DestinationLabel"
+                        Text="---.------°, ---.------°"
+                        FontSize="14"
+                        TextColor="#FFFFFF"
+                        HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Large Compass with Direction Arrow -->
+            <Border
+                Background="#1A1A1A"
+                Padding="0"
+                WidthRequest="200"
+                HeightRequest="200"
+                HorizontalOptions="Center"
+                Stroke="#333333">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="100" />
+                </Border.StrokeShape>
+                <Grid x:Name="CompassContainer">
+                    <!-- Outer ring -->
+                    <Ellipse
+                        WidthRequest="190"
+                        HeightRequest="190"
+                        Stroke="#444444"
+                        StrokeThickness="2"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center" />
+                    <!-- Inner ring -->
+                    <Ellipse
+                        WidthRequest="140"
+                        HeightRequest="140"
+                        Stroke="#333333"
+                        StrokeThickness="1"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center" />
+
+                    <!-- Direction Arrow (rotates toward destination) -->
+                    <Grid
+                        x:Name="DirectionArrow"
+                        WidthRequest="180"
+                        HeightRequest="180"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center">
+                        <!-- Arrow pointing up (North/Forward) -->
+                        <Polygon
+                            Points="90,20 75,80 90,65 105,80"
+                            Fill="#2979FF"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center" />
+                        <!-- Arrow tail -->
+                        <BoxView
+                            WidthRequest="6"
+                            HeightRequest="60"
+                            CornerRadius="3"
+                            Color="#2979FF"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center"
+                            Margin="0,30,0,0" />
+                    </Grid>
+
+                    <!-- Center dot -->
+                    <Ellipse
+                        WidthRequest="16"
+                        HeightRequest="16"
+                        Fill="#FF5722"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center" />
+                </Grid>
+            </Border>
+
+            <!-- Distance Display -->
+            <Border
+                Background="#1E1E1E"
+                Padding="30,20"
+                Stroke="#333333"
+                HorizontalOptions="Center">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="12" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                    <Label
+                        Text="DISTANCE"
+                        FontSize="10"
+                        TextColor="#757575"
+                        FontAttributes="Bold"
+                        CharacterSpacing="1"
+                        HorizontalOptions="Center" />
+                    <HorizontalStackLayout Spacing="4" HorizontalOptions="Center">
+                        <Label
+                            x:Name="DistanceLabel"
+                            Text="---"
+                            FontSize="48"
+                            FontAttributes="Bold"
+                            TextColor="#2979FF"
+                            VerticalOptions="Center" />
+                        <Label
+                            x:Name="DistanceUnitLabel"
+                            Text="m"
+                            FontSize="18"
+                            TextColor="#757575"
+                            VerticalOptions="End"
+                            Margin="0,0,0,8" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Bearing Display -->
+            <Border
+                Background="#1E1E1E"
+                Padding="20"
+                Stroke="#333333"
+                HorizontalOptions="Center">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="12" />
+                </Border.StrokeShape>
+                <HorizontalStackLayout Spacing="30">
+                    <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                        <Label
+                            Text="BEARING"
+                            FontSize="10"
+                            TextColor="#757575"
+                            FontAttributes="Bold"
+                            CharacterSpacing="1"
+                            HorizontalOptions="Center" />
+                        <Label
+                            x:Name="BearingLabel"
+                            Text="---°"
+                            FontSize="24"
+                            FontAttributes="Bold"
+                            TextColor="#FFFFFF"
+                            HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                        <Label
+                            Text="SPEED"
+                            FontSize="10"
+                            TextColor="#757575"
+                            FontAttributes="Bold"
+                            CharacterSpacing="1"
+                            HorizontalOptions="Center" />
+                        <Label
+                            x:Name="SpeedLabel"
+                            Text="0.0 km/h"
+                            FontSize="24"
+                            FontAttributes="Bold"
+                            TextColor="#FF5722"
+                            HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </HorizontalStackLayout>
+            </Border>
+
+            <!-- Stop Navigation Button -->
+            <Button
+                x:Name="StopNavigationButton"
+                Text="STOP NAVIGATION"
+                FontSize="16"
+                FontAttributes="Bold"
+                BackgroundColor="#D32F2F"
+                TextColor="#FFFFFF"
+                CornerRadius="12"
+                HeightRequest="50"
+                HorizontalOptions="Center"
+                WidthRequest="250"
+                Clicked="OnStopNavigationClicked" />
+
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

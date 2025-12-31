@@ -1,0 +1,44 @@
+# Build results
+bin/
+obj/
+out/
+
+# Visual Studio files
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio Code
+.vscode/
+
+# Rider
+.idea/
+
+# NuGet packages
+packages/
+*.nupkg
+
+# MAUI specific
+*.apk
+*.aab
+*.ipa
+*.app
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# User secrets
+secrets.json
+
+# Local app data and settings
+*.db
+*.db3
+
+# Publish output
+publish/

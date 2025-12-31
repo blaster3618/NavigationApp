@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:NavigationApp.Models"
+    x:Class="NavigationApp.ManageTripsPage"
+    Title="Manage Sites"
+    BackgroundColor="#121212">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <local:StringNotEmptyConverter
+                xmlns:local="clr-namespace:NavigationApp"
+                x:Key="StringNotEmptyConverter" />
+            <local:StringEmptyConverter
+                xmlns:local="clr-namespace:NavigationApp"
+                x:Key="StringEmptyConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        
+        <!-- Background -->
+        <Image
+            Source="topo_background.png"
+            Grid.RowSpan="3"
+            Aspect="AspectFill"
+            Opacity="0.12"
+            InputTransparent="True" />
+
+        <!-- Header -->
+        <Border
+            Grid.Row="0"
+            Background="#1E1E1E"
+            Padding="20"
+            Stroke="Transparent">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="0" />
+            </Border.StrokeShape>
+            <VerticalStackLayout Spacing="4">
+                <Label
+                    Text="📋 Captured Points"
+                    FontSize="22"
+                    FontAttributes="Bold"
+                    TextColor="#FFFFFF" />
+                <Label
+                    x:Name="RecordCountLabel"
+                    Text="Loading..."
+                    FontSize="14"
+                    TextColor="#9E9E9E" />
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- List -->
+        <CollectionView
+            Grid.Row="1"
+            x:Name="TripsCollectionView"
+            SelectionMode="None"
+            Margin="12,12,12,0">
+            <CollectionView.EmptyView>
+                <VerticalStackLayout
+                    VerticalOptions="Center"
+                    HorizontalOptions="Center"
+                    Spacing="12"
+                    Padding="40">
+                    <Image
+                        Source="pin_icon.png"
+                        WidthRequest="30"
+                        HeightRequest="30"
+                        VerticalOptions="Center" />
+                    <Label
+                        Text="No Points Captured Yet"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        TextColor="#FFFFFF"
+                        HorizontalOptions="Center" />
+                    <Label
+                        Text="Use CAPTURE POINT to save survey data"
+                        FontSize="14"
+                        TextColor="#9E9E9E"
+                        HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:TripRecord">
+                    <Border
+                        Background="#1E1E1E"
+                        Padding="16"
+                        Stroke="#333333"
+                        Margin="0,0,0,12">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12" />
+                        </Border.StrokeShape>
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="60" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Thumbnail -->
+                            <Border
+                                Grid.Column="0"
+                                Background="#263238"
+                                Padding="0"
+                                WidthRequest="60"
+                                HeightRequest="60"
+                                Stroke="Transparent">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="8" />
+                                </Border.StrokeShape>
+                                <Grid>
+                                    <Image
+                                        Source="{Binding ImagePath}"
+                                        Aspect="AspectFill"
+                                        IsVisible="{Binding ImagePath, Converter={StaticResource StringNotEmptyConverter}}">
+                                        <Image.GestureRecognizers>
+                                            <TapGestureRecognizer
+                                                Tapped="OnImageTapped"
+                                                CommandParameter="{Binding .}" />
+                                        </Image.GestureRecognizers>
+                                    </Image>
+                                    <Image
+                                        Source="pin_icon.png"
+                                        WidthRequest="32"
+                                        HeightRequest="32"
+                                        HorizontalOptions="Center"
+                                        VerticalOptions="Center"
+                                        IsVisible="{Binding ImagePath, Converter={StaticResource StringEmptyConverter}}" />
+                                </Grid>
+                            </Border>
+
+                            <!-- Details -->
+                            <VerticalStackLayout
+                                Grid.Column="1"
+                                Spacing="4"
+                                VerticalOptions="Center">
+                                <Label
+                                    Text="{Binding TripId}"
+                                    FontSize="16"
+                                    FontAttributes="Bold"
+                                    TextColor="#2979FF" />
+                                <HorizontalStackLayout Spacing="8">
+                                    <Label
+                                        Text="{Binding Latitude, StringFormat='{0:F6}°'}"
+                                        FontSize="12"
+                                        TextColor="#FFFFFF" />
+                                    <Label
+                                        Text="|"
+                                        TextColor="#333333" />
+                                    <Label
+                                        Text="{Binding Longitude, StringFormat='{0:F6}°'}"
+                                        FontSize="12"
+                                        TextColor="#FFFFFF" />
+                                </HorizontalStackLayout>
+                                <Label
+                                    Text="{Binding Timestamp, StringFormat='{0:MMM dd, yyyy HH:mm}'}"
+                                    FontSize="11"
+                                    TextColor="#9E9E9E" />
+                                <Label
+                                    Text="{Binding Description}"
+                                    FontSize="12"
+                                    TextColor="#B0BEC5"
+                                    LineBreakMode="TailTruncation"
+                                    IsVisible="{Binding Description, Converter={StaticResource StringNotEmptyConverter}}" />
+                            </VerticalStackLayout>
+
+                            <!-- Actions -->
+                            <VerticalStackLayout
+                                Grid.Column="2"
+                                Spacing="6"
+                                VerticalOptions="Center">
+                                <Button
+                                    Text="NAV"
+                                    FontSize="10"
+                                    FontAttributes="Bold"
+                                    WidthRequest="40"
+                                    HeightRequest="32"
+                                    BackgroundColor="#00E676"
+                                    TextColor="#000000"
+                                    CornerRadius="6"
+                                    Padding="0"
+                                    Clicked="OnNavigateClicked"
+                                    CommandParameter="{Binding .}" />
+                                <Button
+                                    Text="MAP"
+                                    FontSize="10"
+                                    FontAttributes="Bold"
+                                    WidthRequest="40"
+                                    HeightRequest="32"
+                                    BackgroundColor="#2979FF"
+                                    TextColor="#FFFFFF"
+                                    CornerRadius="6"
+                                    Padding="0"
+                                    Clicked="OnMapClicked"
+                                    CommandParameter="{Binding .}" />
+                                <Button
+                                    Text="DEL"
+                                    FontSize="10"
+                                    FontAttributes="Bold"
+                                    WidthRequest="40"
+                                    HeightRequest="32"
+                                    BackgroundColor="#D32F2F"
+                                    TextColor="#FFFFFF"
+                                    CornerRadius="6"
+                                    Padding="0"
+                                    Clicked="OnDeleteClicked"
+                                    CommandParameter="{Binding .}" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Footer -->
+        <Border
+            Grid.Row="2"
+            Background="#1E1E1E"
+            Padding="16"
+            Stroke="Transparent">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="0" />
+            </Border.StrokeShape>
+            <Button
+                x:Name="ExportButton"
+                Text="📤 Export All Points"
+                FontSize="14"
+                FontAttributes="Bold"
+                BackgroundColor="#263238"
+                TextColor="#FFFFFF"
+                CornerRadius="10"
+                HeightRequest="48"
+                Clicked="OnExportClicked" />
+        </Border>
+    </Grid>
+
+</ContentPage>
