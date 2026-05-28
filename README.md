@@ -1,105 +1,97 @@
-# NavigationApp - GPS Navigation Application
+# NavigationApp
 
-A .NET MAUI mobile application for GPS navigation, point capture, and field data collection.
+.NET MAUI field-navigation app for capturing GPS points, attaching photos, storing records offline, and navigating back to saved locations.
 
 ## Features
 
-### Navigation
+- Live latitude, longitude, altitude, GPS accuracy, heading, speed, timestamp, and connectivity display
+- Offline SQLite storage for captured survey points
+- Point ID validation before saving records
+- Optional camera/gallery photo attachment per point
+- Saved-points management with image preview, map launch, delete, and CSV export
+- Navigate-to-point mode with distance, bearing, speed, and compass arrow
+- Android, iOS, Mac Catalyst, and Windows MAUI targets
 
-- **Navigate to Point** - Direction arrow pointing to saved destinations
-- **Real-time Speed** - Current velocity display in km/h
-- **Distance Tracking** - Distance to destination (auto-switches m/km)
-- **Bearing Display** - Compass bearing to target
+## Project Layout
 
-### GPS Data Capture
+```text
+NavigationApp/
+|-- MainPage.xaml(.cs)             # GPS dashboard and point capture
+|-- ManageTripsPage.xaml(.cs)      # Saved points, export, map, delete
+|-- NavigationModePage.xaml(.cs)   # Navigate-to-saved-point mode
+|-- Models/
+|   `-- TripRecord.cs              # SQLite entity
+|-- Services/
+|   `-- DatabaseService.cs         # SQLite access
+|-- Converters/
+|   `-- StringVisibilityConverters.cs
+|-- Resources/                     # Images, fonts, styles, icons
+|-- Platforms/                     # Platform manifests and startup code
+|-- Docs/                          # Technical and release notes
+|-- NavigationApp.csproj
+`-- NavigationApp.sln
+```
 
-- **Coordinates** - Latitude, longitude, altitude, accuracy
-- **Offline Storage** - SQLite database
-- **Photo Attachment** - Camera integration
-- **Auto-refresh** - 5-minute GPS refresh interval
-- **CSV Export** - Export captured points
+## Requirements
 
-### User Interface
+- .NET SDK 9 or newer
+- MAUI workload installed
+- Android SDK/emulator for Android builds, or a physical Android device
 
-- Dark theme for outdoor use
-- Compass rose with magnetometer
-- Topographic background pattern
-- Pulsing status indicators
-
-## Technology Stack
-
-- .NET 9.0 MAUI
-- SQLite
-- C# / XAML
-
-## Build Commands
-
-- .NET 9.0 SDK or later
-- Visual Studio 2022 with MAUI workload
-- Android SDK (for Android builds)
-
-## Building the Project
-
-### Debug Build
+Install/repair MAUI workload:
 
 ```bash
-# Debug
-dotnet build -f net9.0-android
+dotnet workload install maui
 ```
 
-# Release APK
-dotnet publish -f net9.0-android -c Release
+## Build
+
+Android debug build:
+
+```bash
+dotnet build NavigationApp.csproj -f net9.0-android
 ```
 
-APK location: `bin/Release/net9.0-android/publish/com.companyname.navigationapp-Signed.apk`
+Android release package:
 
-```
-bin/Release/net9.0-android/publish/com.companyname.navigationapp-Signed.apk
+```bash
+dotnet publish NavigationApp.csproj -f net9.0-android -c Release
 ```
 
-## Project Structure
+Windows build:
 
-```
-NavigationApp/
-├── MainPage.xaml/.cs           # Dashboard with GPS/speed/compass
-├── ManageTripsPage.xaml/.cs    # Saved points list
-├── NavigationModePage.xaml/.cs # Navigate-to-point mode
-├── Models/TripRecord.cs        # Data model
-├── Services/DatabaseService.cs # SQLite operations
-├── Converters/                 # Value converters
-├── Resources/                  # Images, fonts, icons
-└── Platforms/Android/          # Android config
+```bash
+dotnet build NavigationApp.csproj -f net9.0-windows10.0.19041.0
 ```
 
 ## Permissions
 
-- ACCESS_FINE_LOCATION
-- ACCESS_COARSE_LOCATION
-- CAMERA
-- READ_EXTERNAL_STORAGE
-- WRITE_EXTERNAL_STORAGE
+Android uses:
 
-## Database Schema
+- `ACCESS_FINE_LOCATION`
+- `ACCESS_COARSE_LOCATION`
+- `ACCESS_NETWORK_STATE`
+- `INTERNET`
+- `CAMERA`
+- `READ_MEDIA_IMAGES`
 
-| Column    | Type    | Description           |
-| --------- | ------- | --------------------- |
-| Id        | INTEGER | Primary key           |
-| Latitude  | REAL    | GPS latitude          |
-| Longitude | REAL    | GPS longitude         |
-| Accuracy  | REAL    | Accuracy in meters    |
-| Altitude  | REAL    | Elevation in meters   |
-| Timestamp | TEXT    | Capture date/time     |
-| ImagePath | TEXT    | Photo path (optional) |
+Older storage permissions are also present for compatibility with older Android targets.
 
-## Usage
+## Data Model
 
-1. Launch app and allow location permissions
-2. View GPS data on main dashboard
-3. Tap "CAPTURE POINT" to save location
-4. Go to "Manage Sites" to view saved points
-5. Tap "NAV" to navigate to a saved point
-6. Export data to CSV as needed
+| Column | Type | Description |
+| --- | --- | --- |
+| `Id` | Integer | Primary key |
+| `TripId` | Text | User-defined point ID |
+| `Latitude` | Real | GPS latitude |
+| `Longitude` | Real | GPS longitude |
+| `Accuracy` | Real nullable | Horizontal accuracy in meters |
+| `Altitude` | Real nullable | Altitude in meters |
+| `Timestamp` | DateTime | Capture timestamp |
+| `Description` | Text | Optional note |
+| `TimeZone` | Text | Local UTC offset |
+| `ImagePath` | Text | Optional local photo path |
 
-## License
+## Publish Hygiene
 
-Educational and personal use.
+The repository ignores build outputs, IDE folders, local databases, app packages, user files, and assignment artifacts. Keep `bin/`, `obj/`, `.vs/`, `*.user`, generated APK/AAB files, and local SQLite databases out of commits.

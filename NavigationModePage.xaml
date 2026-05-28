@@ -38,7 +38,7 @@
                         HorizontalOptions="Center" />
                     <Label
                         x:Name="DestinationLabel"
-                        Text="---.------°, ---.------°"
+                        Text="---.------ deg, ---.------ deg"
                         FontSize="14"
                         TextColor="#FFFFFF"
                         HorizontalOptions="Center" />
@@ -164,7 +164,7 @@
                             HorizontalOptions="Center" />
                         <Label
                             x:Name="BearingLabel"
-                            Text="---°"
+                            Text="--- deg"
                             FontSize="24"
                             FontAttributes="Bold"
                             TextColor="#FFFFFF"

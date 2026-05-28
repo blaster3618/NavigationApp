@@ -52,7 +52,9 @@ namespace NavigationApp.Services
         public async Task<List<TripRecord>> GetTripsAsync()
         {
             await Init();
-            return await _database!.Table<TripRecord>().ToListAsync();
+            return await _database!.Table<TripRecord>()
+                .OrderByDescending(trip => trip.Timestamp)
+                .ToListAsync();
         }
 
         /// <summary>

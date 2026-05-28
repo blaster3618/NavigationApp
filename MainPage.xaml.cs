@@ -122,7 +122,7 @@ public partial class MainPage : ContentPage
 
         MainThread.BeginInvokeOnMainThread(() =>
         {
-            HeadingLabel.Text = $"{_currentHeading:F0}°";
+            HeadingLabel.Text = $"{_currentHeading:F0} deg";
             CompassNeedle.Rotation = -_currentHeading;
         });
     }
@@ -177,7 +177,7 @@ public partial class MainPage : ContentPage
     {
         TimeSpan offset = TimeZoneInfo.Local.GetUtcOffset(DateTime.Now);
         string sign = offset >= TimeSpan.Zero ? "+" : "-";
-        return $"UTC{sign}{Math.Abs(offset.Hours)}";
+        return $"UTC{sign}{Math.Abs(offset.Hours):00}:{Math.Abs(offset.Minutes):00}";
     }
 
     private void UpdateTimestamp()
@@ -202,31 +202,31 @@ public partial class MainPage : ContentPage
                 _currentAccuracy = location.Accuracy;
                 _currentAltitude = location.Altitude;
 
-                LatitudeLabel.Text = $"{location.Latitude:F6}°";
-                LongitudeLabel.Text = $"{location.Longitude:F6}°";
+                LatitudeLabel.Text = $"{location.Latitude:F6} deg";
+                LongitudeLabel.Text = $"{location.Longitude:F6} deg";
 
                 // Accuracy
                 if (location.Accuracy.HasValue)
                 {
-                    AccuracyLabel.Text = $"± {location.Accuracy.Value:F1}m";
+                    AccuracyLabel.Text = $"+/- {location.Accuracy.Value:F1} m";
                     AccuracyLabel.TextColor = location.Accuracy.Value <= 5
                         ? Color.FromArgb("#00E676")
                         : Color.FromArgb("#FF9100");
                 }
                 else
                 {
-                    AccuracyLabel.Text = "± --m";
+                    AccuracyLabel.Text = "+/- -- m";
                     AccuracyLabel.TextColor = Color.FromArgb("#9E9E9E");
                 }
 
                 // Elevation
                 if (location.Altitude.HasValue)
                 {
-                    ElevationLabel.Text = $"{location.Altitude.Value:F0}m";
+                    ElevationLabel.Text = $"{location.Altitude.Value:F0} m";
                 }
                 else
                 {
-                    ElevationLabel.Text = "---m";
+                    ElevationLabel.Text = "--- m";
                 }
 
                 // Speed (m/s to km/h)
@@ -335,12 +335,12 @@ public partial class MainPage : ContentPage
             "Attach Photo?",
             "Skip",
             null,
-            "📷 Take Photo",
-            "🖼️ Choose from Gallery");
+            "Take Photo",
+            "Choose from Gallery");
 
-        if (imageChoice == "📷 Take Photo" || imageChoice == "🖼️ Choose from Gallery")
+        if (imageChoice == "Take Photo" || imageChoice == "Choose from Gallery")
         {
-            imagePath = await PickOrCaptureImageAsync(imageChoice == "📷 Take Photo");
+            imagePath = await PickOrCaptureImageAsync(imageChoice == "Take Photo");
         }
 
         // Create and save the record
@@ -349,6 +349,8 @@ public partial class MainPage : ContentPage
             TripId = pointId,
             Latitude = _currentLatitude.Value,
             Longitude = _currentLongitude.Value,
+            Accuracy = _currentAccuracy,
+            Altitude = _currentAltitude,
             Timestamp = DateTime.Now,
             Description = description ?? string.Empty,
             TimeZone = GetUtcOffsetString(),
@@ -358,8 +360,8 @@ public partial class MainPage : ContentPage
         try
         {
             await _databaseService.SaveTripAsync(tripRecord);
-            await DisplayAlert("✅ Point Captured",
-                $"Point ID: {pointId}\nLat: {_currentLatitude:F6}°\nLong: {_currentLongitude:F6}°",
+            await DisplayAlert("Point Captured",
+                $"Point ID: {pointId}\nLat: {_currentLatitude:F6} deg\nLong: {_currentLongitude:F6} deg",
                 "OK");
         }
         catch (Exception ex)

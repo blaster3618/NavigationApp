@@ -83,7 +83,7 @@
                                     </HorizontalStackLayout>
                                     <Label
                                         x:Name="LatitudeLabel"
-                                        Text="---.------°"
+                                        Text="---.------ deg"
                                         FontSize="20"
                                         FontAttributes="Bold"
                                         TextColor="#FFFFFF" />
@@ -132,7 +132,7 @@
                                     </HorizontalStackLayout>
                                     <Label
                                         x:Name="LongitudeLabel"
-                                        Text="---.------°"
+                                        Text="---.------ deg"
                                         FontSize="20"
                                         FontAttributes="Bold"
                                         TextColor="#FFFFFF" />
@@ -184,7 +184,7 @@
                                     </HorizontalStackLayout>
                                     <Label
                                         x:Name="AccuracyLabel"
-                                        Text="± --m"
+                                        Text="+/- -- m"
                                         FontSize="20"
                                         FontAttributes="Bold"
                                         TextColor="#00E676" />
@@ -225,7 +225,7 @@
                                         CharacterSpacing="1" />
                                     <Label
                                         x:Name="ElevationLabel"
-                                        Text="---m"
+                                        Text="--- m"
                                         FontSize="20"
                                         FontAttributes="Bold"
                                         TextColor="#FFFFFF" />
@@ -380,7 +380,7 @@
                             </Border.StrokeShape>
                             <Label
                                 x:Name="HeadingLabel"
-                                Text="---°"
+                                Text="--- deg"
                                 FontSize="11"
                                 FontAttributes="Bold"
                                 TextColor="#2979FF" />

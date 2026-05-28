@@ -2,6 +2,7 @@
 <ContentPage
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:converters="clr-namespace:NavigationApp.Converters"
     xmlns:models="clr-namespace:NavigationApp.Models"
     x:Class="NavigationApp.ManageTripsPage"
     Title="Manage Sites"
@@ -9,12 +10,8 @@
 
     <ContentPage.Resources>
         <ResourceDictionary>
-            <local:StringNotEmptyConverter
-                xmlns:local="clr-namespace:NavigationApp"
-                x:Key="StringNotEmptyConverter" />
-            <local:StringEmptyConverter
-                xmlns:local="clr-namespace:NavigationApp"
-                x:Key="StringEmptyConverter" />
+            <converters:StringNotEmptyConverter x:Key="StringNotEmptyConverter" />
+            <converters:StringEmptyConverter x:Key="StringEmptyConverter" />
         </ResourceDictionary>
     </ContentPage.Resources>
 
@@ -44,7 +41,7 @@
             </Border.StrokeShape>
             <VerticalStackLayout Spacing="4">
                 <Label
-                    Text="📋 Captured Points"
+                    Text="Captured Points"
                     FontSize="22"
                     FontAttributes="Bold"
                     TextColor="#FFFFFF" />
@@ -148,14 +145,14 @@
                                     TextColor="#2979FF" />
                                 <HorizontalStackLayout Spacing="8">
                                     <Label
-                                        Text="{Binding Latitude, StringFormat='{0:F6}°'}"
+                                        Text="{Binding Latitude, StringFormat='{0:F6} deg'}"
                                         FontSize="12"
                                         TextColor="#FFFFFF" />
                                     <Label
                                         Text="|"
                                         TextColor="#333333" />
                                     <Label
-                                        Text="{Binding Longitude, StringFormat='{0:F6}°'}"
+                                        Text="{Binding Longitude, StringFormat='{0:F6} deg'}"
                                         FontSize="12"
                                         TextColor="#FFFFFF" />
                                 </HorizontalStackLayout>

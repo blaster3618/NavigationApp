@@ -4,38 +4,6 @@ using System.Globalization;
 
 namespace NavigationApp;
 
-/// <summary>
-/// True if string not empty.
-/// </summary>
-public class StringNotEmptyConverter : IValueConverter
-{
-    public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
-    {
-        return !string.IsNullOrWhiteSpace(value as string);
-    }
-
-    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
-    {
-        throw new NotImplementedException();
-    }
-}
-
-/// <summary>
-/// True if string empty.
-/// </summary>
-public class StringEmptyConverter : IValueConverter
-{
-    public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
-    {
-        return string.IsNullOrWhiteSpace(value as string);
-    }
-
-    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
-    {
-        throw new NotImplementedException();
-    }
-}
-
 public partial class ManageTripsPage : ContentPage
 {
     private readonly DatabaseService _databaseService;
@@ -97,7 +65,7 @@ public partial class ManageTripsPage : ContentPage
                             Children =
                             {
                                 new Label { Text = $"Point: {record.TripId}", FontSize = 18, FontAttributes = FontAttributes.Bold, TextColor = Colors.White },
-                                new Label { Text = $"Lat: {record.Latitude:F6}° | Long: {record.Longitude:F6}°", FontSize = 14, TextColor = Colors.White },
+                                new Label { Text = $"Lat: {record.Latitude:F6} deg | Long: {record.Longitude:F6} deg", FontSize = 14, TextColor = Colors.White },
                                 new Label { Text = $"{record.Timestamp:MMM dd, yyyy HH:mm} ({record.TimeZone})", FontSize = 12, TextColor = Color.FromArgb("#9E9E9E") },
                                 closeButton
                             }
@@ -176,13 +144,15 @@ public partial class ManageTripsPage : ContentPage
         {
             // Build CSV
             var csv = new System.Text.StringBuilder();
-            csv.AppendLine("PointID,Latitude,Longitude,Timestamp,TimeZone,Description");
+            csv.AppendLine("PointID,Latitude,Longitude,AccuracyMeters,AltitudeMeters,Timestamp,TimeZone,Description");
 
             foreach (var record in _records)
             {
                 var lat = record.Latitude.ToString("G", CultureInfo.InvariantCulture);
                 var lon = record.Longitude.ToString("G", CultureInfo.InvariantCulture);
-                csv.AppendLine($"\"{Csv(record.TripId)}\",{lat},{lon},\"{record.Timestamp:yyyy-MM-dd HH:mm:ss}\",\"{Csv(record.TimeZone)}\",\"{Csv(record.Description)}\"");
+                var accuracy = record.Accuracy?.ToString("G", CultureInfo.InvariantCulture) ?? string.Empty;
+                var altitude = record.Altitude?.ToString("G", CultureInfo.InvariantCulture) ?? string.Empty;
+                csv.AppendLine($"\"{Csv(record.TripId)}\",{lat},{lon},{accuracy},{altitude},\"{record.Timestamp:yyyy-MM-dd HH:mm:ss}\",\"{Csv(record.TimeZone)}\",\"{Csv(record.Description)}\"");
             }
 
             // Save file

@@ -2,7 +2,9 @@ using SQLite;
 
 namespace NavigationApp.Models
 {
-    /// Trip record entity.
+    /// <summary>
+    /// Captured GPS point stored locally in SQLite.
+    /// </summary>
     public class TripRecord
     {
         /// Primary Key.
@@ -17,6 +19,12 @@ namespace NavigationApp.Models
 
         /// Longitude.
         public double Longitude { get; set; }
+
+        /// Horizontal accuracy in meters, when available.
+        public double? Accuracy { get; set; }
+
+        /// Altitude in meters, when available.
+        public double? Altitude { get; set; }
 
         /// Save time.
         public DateTime Timestamp { get; set; }

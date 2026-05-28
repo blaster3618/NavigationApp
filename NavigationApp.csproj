@@ -21,10 +21,10 @@
 		<NoWarn>$(NoWarn);CS0618</NoWarn>
 
 		<!-- Display name -->
-		<ApplicationTitle>NavigationApp</ApplicationTitle>
+		<ApplicationTitle>Field Navigation</ApplicationTitle>
 
 		<!-- App Identifier -->
-		<ApplicationId>com.companyname.navigationapp</ApplicationId>
+		<ApplicationId>com.bcs23090070.navigationapp</ApplicationId>
 
 		<!-- Versions -->
 		<ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>

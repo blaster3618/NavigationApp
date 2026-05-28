@@ -40,5 +40,8 @@ secrets.json
 *.db
 *.db3
 
+# Local coursework/submission material
+Docs/assignment/
+
 # Publish output
 publish/

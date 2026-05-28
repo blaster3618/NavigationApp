@@ -15,7 +15,7 @@ public partial class NavigationModePage : ContentPage
         _targetLatitude = targetLat;
         _targetLongitude = targetLon;
 
-        DestinationLabel.Text = $"{targetLat:F6}°, {targetLon:F6}°";
+        DestinationLabel.Text = $"{targetLat:F6} deg, {targetLon:F6} deg";
     }
 
     protected override void OnAppearing()
@@ -98,7 +98,7 @@ public partial class NavigationModePage : ContentPage
                     }
 
                     double bearing = CalculateBearing(_currentLatitude, _currentLongitude, _targetLatitude, _targetLongitude);
-                    BearingLabel.Text = $"{bearing:F0}°";
+                    BearingLabel.Text = $"{bearing:F0} deg";
 
                     if (location.Speed.HasValue && location.Speed.Value >= 0)
                     {
